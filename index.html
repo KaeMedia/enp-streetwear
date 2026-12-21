@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENP — Streetwear</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#f7f7f5;color:#111;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;background:#f7f7f5}
+.logo{font-size:30px;font-weight:900;letter-spacing:-2px}
+nav{display:flex;gap:30px;font-size:11px;letter-spacing:1.5px;font-weight:bold}
+nav a:hover{opacity:.5}
+.hero{min-height:590px;background:#171717 url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1800') center/cover;position:relative;color:white;display:flex;align-items:flex-end;padding:7%;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,.1));z-index:-1}
+.hero-content{max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:18px}
+.hero h1{font-size:clamp(65px,13vw,145px);letter-spacing:-8px;line-height:.85;font-weight:900}
+.hero p{font-size:13px;letter-spacing:2px;margin:25px 0}
+.btn{display:inline-block;background:#fff;color:#111;padding:16px 27px;font-size:11px;font-weight:bold;letter-spacing:2px}
+.btn:hover{background:#ccc}
+.section{padding:85px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}
+.section-head h2{font-size:36px;letter-spacing:-2px}
+.section-head span{font-size:10px;letter-spacing:2px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product-img{width:100%;height:390px;object-fit:cover;background:#ddd;display:block}
+.product h3{font-size:13px;margin-top:17px}
+.product p{font-size:12px;color:#777;margin-top:8px}
+.product .price{color:#111;font-weight:bold}
+.tag{font-size:9px;letter-spacing:2px;margin-top:10px;display:inline-block;border:1px solid #aaa;padding:6px 9px}
+.statement{background:#111;color:white;padding:90px 7%;text-align:center}
+.statement h2{font-size:clamp(35px,7vw,75px);letter-spacing:-3px}
+.statement p{font-size:12px;line-height:2;color:#aaa;margin-top:20px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:460px;object-fit:cover}
+.about h2{font-size:48px;letter-spacing:-3px;margin-bottom:20px}
+.about p{font-size:14px;line-height:1.9;color:#666}
+footer{background:#111;color:white;padding:55px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.footer-logo{font-size:55px;font-weight:900;letter-spacing:-4px}
+footer p,footer a{font-size:11px;color:#aaa;line-height:2}
+footer h4{font-size:11px;letter-spacing:2px;margin-bottom:12px}
+.copyright{border-top:1px solid #333;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:700px){
+ header{padding:0 5%;height:65px}
+ nav{gap:13px;font-size:9px}
+ .hero{min-height:510px;padding:8% 6%}
+ .hero h1{letter-spacing:-5px}
+ .section{padding:60px 6%}
+ .section-head h2{font-size:28px}
+ .products{grid-template-columns:repeat(2,1fr);gap:15px}
+ .product-img{height:260px}
+ .product:last-child{display:none}
+ .about{grid-template-columns:1fr;gap:25px}
+ .about img{height:330px}
+ .about h2{font-size:40px}
+ .statement{padding:65px 6%}
+}
+@media(max-width:390px){
+ nav{gap:9px;font-size:8px}
+ .product-img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a href="#" class="logo">ENP.</a>
+ <nav>
+  <a href="#shop">SHOP</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">ESTRADA · NISPEROS · PEREZ</div>
+  <h1>OWN<br>YOUR<br>STYLE.</h1>
+  <p>NOT MADE TO FOLLOW.</p>
+  <a href="#shop" class="btn">EXPLORE COLLECTION ↗</a>
+ </div>
+</section>
+
+<section class="section" id="shop">
+ <div class="section-head">
+  <h2>THE COLLECTION.</h2>
+  <span>01 — NEW ARRIVALS</span>
+ </div>
+ <div class="products">
+  <article class="product">
+   <img class="product-img" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="White streetwear shirt">
+   <h3>ENP ESSENTIAL TEE</h3>
+   <p>Classic fit · White</p>
+   <p class="price">₱850</p>
+   <span class="tag">NEW ARRIVAL</span>
+  </article>
+  <article class="product">
+   <img class="product-img" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700" alt="Streetwear hoodie">
+   <h3>ENP SIGNATURE HOODIE</h3>
+   <p>Oversized fit · Black</p>
+   <p class="price">₱1,650</p>
+   <span class="tag">BEST SELLER</span>
+  </article>
+  <article class="product">
+   <img class="product-img" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700" alt="Streetwear outfit">
+   <h3>ENP DAILY FORM</h3>
+   <p>Relaxed fit · Neutral</p>
+   <p class="price">₱1,050</p>
+   <span class="tag">COLLECTION 01</span>
+  </article>
+ </div>
+</section>
+
+<section class="statement">
+ <h2>MORE THAN<br>JUST CLOTHING.</h2>
+ <p>A DIFFERENT PERSPECTIVE.<br>A DIFFERENT EXPRESSION.<br>THIS IS ENP.</p>
+</section>
+
+<section class="section about" id="about">
+ <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Streetwear fashion editorial">
+ <div>
+  <div class="eyebrow">THE STORY BEHIND ENP</div>
+  <h2>THREE NAMES.<br>ONE VISION.</h2>
+  <p>ENP stands for Estrada, Nisperos, and Perez. Built from a shared vision and a passion for style, ENP represents individuality, confidence, and self-expression.</p>
+  <p style="margin-top:15px">We believe what you wear is more than just an outfit. It's a statement of who you are.</p>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="footer-top">
+  <div>
+   <div class="footer-logo">ENP.</div>
+   <p>OWN YOUR STYLE. MAKE YOUR STATEMENT.</p>
+  </div>
+  <div>
+   <h4>EXPLORE</h4>
+   <p><a href="#shop">Collection</a></p>
+   <p><a href="#about">Our Story</a></p>
+  </div>
+  <div>
+   <h4>CONNECT</h4>
+   <p>Instagram: @yourhandle</p>
+   <p>Email: your@email.com</p>
+  </div>
+ </div>
+ <div class="copyright">
+  <p>© 2026 ENP STREETWEAR. ALL RIGHTS RESERVED.</p>
+  <p>ESTRADA · NISPEROS · PEREZ</p>
+ </div>
+</footer>
+
+</body>
+</html>
