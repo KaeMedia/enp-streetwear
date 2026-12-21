@@ -2,134 +2,580 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
 <title>ENP — Independent Streetwear</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;background:#f7f7f5;color:#111}
-button,input,textarea,select{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;position:sticky;top:0;background:#f7f7f5;z-index:5}
+
+/* HEADER */
+header{
+height:70px;
+padding:0 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ddd;
+position:sticky;
+top:0;
+background:#f7f7f5;
+z-index:15;
+}
+
 .logo{font-size:30px;font-weight:900;letter-spacing:-2px}
-nav{display:flex;align-items:center;gap:23px;font-size:10px;letter-spacing:1.5px;font-weight:bold}
-.cart-button{background:#111;color:white;border:0;padding:13px 17px;font-size:11px}
-.hero{height:570px;background:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1800') center/cover;display:flex;align-items:end;padding:7%;color:white}
-.hero h1{font-size:clamp(65px,13vw,140px);letter-spacing:-8px;line-height:.85}
+
+nav{
+display:flex;
+align-items:center;
+gap:30px;
+font-size:11px;
+letter-spacing:1.5px;
+font-weight:bold;
+}
+
+nav a{position:relative;padding:10px 0}
+nav a:hover{opacity:.5}
+
+.header-actions{display:flex;align-items:center;gap:12px}
+
+.cart-button{
+background:#111;
+color:white;
+border:0;
+padding:13px 17px;
+font-size:11px;
+}
+
+.menu-toggle{
+display:none;
+background:none;
+border:1px solid #111;
+padding:9px 13px;
+font-size:20px;
+color:#111;
+}
+
+/* HERO */
+.hero{
+height:570px;
+background:linear-gradient(0deg,#0009,#0002),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=1800') center/cover;
+display:flex;
+align-items:end;
+padding:7%;
+color:white;
+}
+
+.hero h1{
+font-size:clamp(65px,13vw,140px);
+letter-spacing:-8px;
+line-height:.85;
+}
+
 .hero p{font-size:11px;letter-spacing:3px;margin:22px 0}
-.white-btn{display:inline-block;background:white;color:#111;padding:16px 25px;font-size:10px;font-weight:bold;letter-spacing:1.5px}
+
+.white-btn{
+display:inline-block;
+background:white;
+color:#111;
+padding:16px 25px;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1.5px;
+}
+
+/* COLLECTION */
 .section{padding:75px 7%}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
 .heading h2{font-size:35px;letter-spacing:-2px}
 .heading span{font-size:10px;letter-spacing:2px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
 .product{cursor:pointer}
-.product-image{height:390px;position:relative;background:#e9e9e9;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+
+.product-image{
+height:390px;
+position:relative;
+background:#e9e9e9;
+overflow:hidden;
+}
+
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .4s;
+}
+
 .product:hover img{transform:scale(1.04)}
-.product-label{position:absolute;top:13px;left:13px;background:white;padding:8px 10px;font-size:9px;letter-spacing:1px}
+
+.product-label{
+position:absolute;
+top:13px;
+left:13px;
+background:white;
+padding:8px 10px;
+font-size:9px;
+letter-spacing:1px;
+}
+
 .product h3{font-size:12px;margin-top:17px;letter-spacing:.5px}
 .product p{font-size:12px;color:#777;margin-top:8px}
 .product .price{color:#111;font-weight:bold}
-.view-btn{width:100%;padding:13px;background:transparent;border:1px solid #111;margin-top:15px;font-size:10px;font-weight:bold;letter-spacing:1px}
+
+.view-btn{
+width:100%;
+padding:13px;
+background:transparent;
+border:1px solid #111;
+margin-top:15px;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
 .view-btn:hover{background:#111;color:white}
-.statement{background:#111;color:white;text-align:center;padding:85px 5%}
-.statement h2{font-size:clamp(35px,7vw,75px);letter-spacing:-3px}
-.statement p{font-size:11px;color:#aaa;line-height:2;margin-top:20px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+
+/* STATEMENT */
+.statement{
+background:#111;
+color:white;
+text-align:center;
+padding:85px 5%;
+}
+
+.statement h2{
+font-size:clamp(35px,7vw,75px);
+letter-spacing:-3px;
+}
+
+.statement p{
+font-size:11px;
+color:#aaa;
+line-height:2;
+margin-top:20px;
+}
+
+/* ABOUT */
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
 .about img{width:100%;height:440px;object-fit:cover}
 .about h2{font-size:46px;letter-spacing:-3px;margin-bottom:20px}
 .about p{font-size:14px;line-height:1.9;color:#666}
+
+/* FOOTER */
 footer{background:#111;color:white;padding:50px 7%}
 footer h2{font-size:55px;letter-spacing:-4px}
 footer p{font-size:11px;color:#aaa;line-height:2}
 .footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-.modal-bg{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal{background:#fff;width:min(800px,100%);max-height:90vh;overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1fr}
-.modal img{width:100%;height:100%;min-height:420px;object-fit:cover}
+
+/* PRODUCT MODAL */
+.modal-bg{
+display:none;
+position:fixed;
+inset:0;
+background:#0009;
+z-index:25;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal{
+background:#fff;
+width:min(800px,100%);
+max-height:90vh;
+overflow:auto;
+position:relative;
+display:grid;
+grid-template-columns:1fr 1fr;
+}
+
+.modal img{
+width:100%;
+height:100%;
+min-height:420px;
+object-fit:cover;
+}
+
 .modal-info{padding:35px 25px}
-.close{position:absolute;right:12px;top:10px;background:white;border:0;font-size:27px;z-index:2}
+
+.close{
+position:absolute;
+right:12px;
+top:10px;
+background:white;
+border:0;
+font-size:27px;
+z-index:2;
+}
+
 .modal-info h2{font-size:23px;margin:18px 0 10px}
 .modal-info p{font-size:13px;color:#777;line-height:1.7}
 .modal-price{font-size:17px!important;color:#111!important;font-weight:bold;margin:15px 0}
-.option-title{font-size:10px;letter-spacing:1px;font-weight:bold;margin:22px 0 10px}
+
+.option-title{
+font-size:10px;
+letter-spacing:1px;
+font-weight:bold;
+margin:22px 0 10px;
+}
+
 .options{display:flex;gap:9px;flex-wrap:wrap}
-.option{padding:11px 14px;border:1px solid #ccc;background:white;font-size:11px}
+
+.option{
+padding:11px 14px;
+border:1px solid #ccc;
+background:white;
+font-size:11px;
+}
+
 .option.active{background:#111;color:white;border-color:#111}
-.add-cart{width:100%;background:#111;color:white;border:0;padding:17px;margin-top:25px;font-size:11px;font-weight:bold;letter-spacing:1px}
-.cart-panel{display:none;position:fixed;inset:0;z-index:30;background:#0007;justify-content:flex-end}
-.cart-content{background:white;width:min(420px,100%);height:100%;padding:25px;overflow:auto}
-.cart-top{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:20px}
+
+.add-cart{
+width:100%;
+background:#111;
+color:white;
+border:0;
+padding:17px;
+margin-top:25px;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+/* CART */
+.cart-panel{
+display:none;
+position:fixed;
+inset:0;
+z-index:30;
+background:#0007;
+justify-content:flex-end;
+}
+
+.cart-content{
+background:white;
+width:min(420px,100%);
+height:100%;
+padding:25px;
+overflow:auto;
+}
+
+.cart-top{
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #ddd;
+padding-bottom:20px;
+}
+
 .cart-top h2{font-size:22px}
 .cart-top button{background:none;border:0;font-size:25px}
-.cart-item{padding:18px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:12px;font-size:12px}
+
+.cart-item{
+padding:18px 0;
+border-bottom:1px solid #ddd;
+display:flex;
+justify-content:space-between;
+gap:12px;
+font-size:12px;
+}
+
 .cart-item small{display:block;color:#777;margin-top:7px}
+
 .qty{display:flex;gap:10px;align-items:center;margin-top:10px}
 .qty button{background:white;border:1px solid #ccc;width:25px;height:25px}
-.remove{border:0;background:none;text-decoration:underline;font-size:11px;color:#777}
-.cart-total{display:flex;justify-content:space-between;font-weight:bold;margin:25px 0}
-.checkout{width:100%;padding:17px;background:#111;color:white;border:0;font-size:11px;font-weight:bold;letter-spacing:1px}
+
+.remove{
+border:0;
+background:none;
+text-decoration:underline;
+font-size:11px;
+color:#777;
+}
+
+.cart-total{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+margin:25px 0;
+}
+
+.checkout{
+width:100%;
+padding:17px;
+background:#111;
+color:white;
+border:0;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
 .empty{text-align:center;color:#777;padding:40px 0;font-size:13px}
 
 /* CHECKOUT */
-.checkout-bg{display:none;position:fixed;inset:0;background:#000a;z-index:50;overflow:auto;padding:20px}
-.checkout-box{background:#fff;width:min(650px,100%);margin:20px auto;padding:30px;position:relative}
-.checkout-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:18px;margin-bottom:25px}
+.checkout-bg{
+display:none;
+position:fixed;
+inset:0;
+background:#000a;
+z-index:50;
+overflow:auto;
+padding:20px;
+}
+
+.checkout-box{
+background:#fff;
+width:min(650px,100%);
+margin:20px auto;
+padding:30px;
+position:relative;
+}
+
+.checkout-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #ddd;
+padding-bottom:18px;
+margin-bottom:25px;
+}
+
 .checkout-heading h2{font-size:25px;letter-spacing:-1px}
 .checkout-heading button{border:0;background:none;font-size:27px}
-.form-label{display:block;font-size:10px;letter-spacing:1px;font-weight:bold;margin:18px 0 8px}
-.form-control{width:100%;padding:14px;border:1px solid #ccc;background:white;font-size:13px;outline:none}
+
+.form-label{
+display:block;
+font-size:10px;
+letter-spacing:1px;
+font-weight:bold;
+margin:18px 0 8px;
+}
+
+.form-control{
+width:100%;
+padding:14px;
+border:1px solid #ccc;
+background:white;
+font-size:13px;
+outline:none;
+}
+
 .form-control:focus{border-color:#111}
 textarea.form-control{min-height:90px;resize:vertical}
+
 .order-preview{background:#f5f5f3;padding:17px;margin:20px 0}
 .order-preview h3{font-size:12px;letter-spacing:1px;margin-bottom:12px}
-.preview-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:10px 0;color:#555}
-.preview-total{border-top:1px solid #ddd;padding-top:14px;margin-top:14px;font-weight:bold;color:#111;font-size:14px}
-.payment-option{display:flex;align-items:flex-start;gap:12px;border:1px solid #ddd;padding:16px;margin:10px 0;cursor:pointer}
-.payment-option:has(input:checked){border:2px solid #111;background:#fafafa}
+
+.preview-line{
+display:flex;
+justify-content:space-between;
+gap:12px;
+font-size:12px;
+margin:10px 0;
+color:#555;
+}
+
+.preview-total{
+border-top:1px solid #ddd;
+padding-top:14px;
+margin-top:14px;
+font-weight:bold;
+color:#111;
+font-size:14px;
+}
+
+.payment-option{
+display:flex;
+align-items:flex-start;
+gap:12px;
+border:1px solid #ddd;
+padding:16px;
+margin:10px 0;
+cursor:pointer;
+}
+
+.payment-option:has(input:checked){
+border:2px solid #111;
+background:#fafafa;
+}
+
 .payment-option input{margin-top:3px;accent-color:#111}
 .payment-option strong{font-size:13px}
-.payment-option small{display:block;color:#777;font-size:11px;margin-top:5px;line-height:1.5}
-.payment-info{display:none;background:#f2f2f0;padding:15px;margin:10px 0;font-size:12px;line-height:1.8}
+
+.payment-option small{
+display:block;
+color:#777;
+font-size:11px;
+margin-top:5px;
+line-height:1.5;
+}
+
+.payment-info{
+display:none;
+background:#f2f2f0;
+padding:15px;
+margin:10px 0;
+font-size:12px;
+line-height:1.8;
+}
+
 .payment-info strong{display:block;margin-bottom:5px}
-.warning{font-size:10px;color:#8a4a00;background:#fff5e6;padding:12px;margin-top:10px;line-height:1.6}
-.submit-order{width:100%;background:#111;color:white;border:0;padding:17px;margin-top:22px;font-size:11px;font-weight:bold;letter-spacing:1px}
+
+.warning{
+font-size:10px;
+color:#8a4a00;
+background:#fff5e6;
+padding:12px;
+margin-top:10px;
+line-height:1.6;
+}
+
+.submit-order{
+width:100%;
+background:#111;
+color:white;
+border:0;
+padding:17px;
+margin-top:22px;
+font-size:11px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
 .confirmation{display:none;text-align:center;padding:35px 10px}
 .confirmation .check{font-size:45px;margin-bottom:15px}
 .confirmation h2{font-size:27px;margin-bottom:12px}
 .confirmation p{font-size:13px;color:#666;line-height:1.8}
-.confirmation button{background:#111;color:white;border:0;padding:15px 25px;margin-top:25px;font-size:11px;font-weight:bold}
+
+.confirmation button{
+background:#111;
+color:white;
+border:0;
+padding:15px 25px;
+margin-top:25px;
+font-size:11px;
+font-weight:bold;
+}
+
 .note{font-size:10px;color:#888;line-height:1.6;margin-top:15px}
+
+/* MOBILE */
 @media(max-width:650px){
+
 header{height:65px;padding:0 4%}
-nav{gap:10px;font-size:9px}
+
+nav{
+display:flex;
+position:absolute;
+top:65px;
+left:0;
+right:0;
+background:#f7f7f5;
+padding:0 5%;
+border-bottom:1px solid #ddd;
+flex-direction:column;
+align-items:flex-start;
+gap:0;
+overflow:hidden;
+max-height:0;
+opacity:0;
+visibility:hidden;
+transition:max-height .3s ease,opacity .25s ease,padding .3s ease;
+}
+
+nav.open{
+max-height:250px;
+opacity:1;
+visibility:visible;
+padding:15px 5% 22px;
+}
+
+nav a{
+font-size:12px;
+width:100%;
+padding:14px 0;
+border-bottom:1px solid #e5e5e5;
+}
+
+.menu-toggle{display:block}
+
+.header-actions{gap:8px}
+
 .hero{height:480px;padding:7% 5%}
 .hero h1{letter-spacing:-5px}
+
 .section{padding:55px 5%}
 .heading h2{font-size:27px}
+
 .products{grid-template-columns:repeat(2,1fr);gap:15px}
 .product-image{height:260px}
+
 .about{grid-template-columns:1fr;gap:25px}
 .about img{height:320px}
+
 .modal{grid-template-columns:1fr}
 .modal img{height:250px;min-height:0}
 .modal-info{padding:25px}
+
 .checkout-bg{padding:8px}
 .checkout-box{padding:20px;margin:8px auto}
 }
+
+@media(min-width:651px){
+.menu-toggle{display:none}
+}
 </style>
 </head>
+
 <body>
 
+<!-- HEADER -->
 <header>
-<a href="#" class="logo">ENP.</a>
-<nav>
-<a href="#shop">SHOP</a>
-<a href="#about">ABOUT</a>
-<button class="cart-button" onclick="openCart()">BAG (<span id="count">0</span>)</button>
+<a href="#" class="logo" onclick="closeMenu()">ENP.</a>
+
+<nav id="main-nav">
+<a href="#shop" onclick="closeMenu()">SHOP</a>
+<a href="#about" onclick="closeMenu()">ABOUT</a>
+<a href="#collection" onclick="closeMenu()">COLLECTION</a>
 </nav>
+
+<div class="header-actions">
+<button class="cart-button" onclick="openCart()">
+BAG (<span id="count">0</span>)
+</button>
+
+<button class="menu-toggle" id="menu-toggle"
+onclick="toggleMenu()"
+aria-label="Toggle navigation"
+aria-expanded="false">☰</button>
+</div>
 </header>
 
+<!-- HERO -->
 <section class="hero">
 <div>
 <p>ESTRADA · NISPEROS · PEREZ</p>
@@ -139,8 +585,9 @@ nav{gap:10px;font-size:9px}
 </div>
 </section>
 
+<!-- PRODUCTS -->
 <section class="section" id="shop">
-<div class="heading">
+<div class="heading" id="collection">
 <h2>THE COLLECTION.</h2>
 <span>01 — NEW ARRIVALS</span>
 </div>
@@ -152,6 +599,7 @@ nav{gap:10px;font-size:9px}
 <p>A DIFFERENT PERSPECTIVE.<br>A DIFFERENT EXPRESSION.<br>THIS IS ENP.</p>
 </section>
 
+<!-- ABOUT -->
 <section class="section about" id="about">
 <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000" alt="Streetwear editorial">
 <div>
@@ -160,10 +608,18 @@ nav{gap:10px;font-size:9px}
 </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
 <div class="footer-row">
-<div><h2>ENP.</h2><p>OWN YOUR STYLE. MAKE YOUR STATEMENT.</p></div>
-<div><p>ESTRADA · NISPEROS · PEREZ</p><p>Instagram: @yourhandle</p><p>Email: your@email.com</p></div>
+<div>
+<h2>ENP.</h2>
+<p>OWN YOUR STYLE. MAKE YOUR STATEMENT.</p>
+</div>
+<div>
+<p>ESTRADA · NISPEROS · PEREZ</p>
+<p>Instagram: @yourhandle</p>
+<p>Email: your@email.com</p>
+</div>
 </div>
 <p style="margin-top:35px;border-top:1px solid #333;padding-top:20px">© 2026 ENP STREETWEAR</p>
 </footer>
@@ -173,11 +629,13 @@ nav{gap:10px;font-size:9px}
 <div class="modal">
 <button class="close" onclick="closeModal()">×</button>
 <img id="modal-img" alt="Selected product">
+
 <div class="modal-info">
 <p>ENP / COLLECTION 01</p>
 <h2 id="modal-name"></h2>
 <p id="modal-desc"></p>
 <p class="modal-price" id="modal-price"></p>
+
 <div class="option-title">SELECT SIZE</div>
 <div class="options" id="sizes">
 <button class="option" onclick="selectOption('size','S')">S</button>
@@ -185,8 +643,10 @@ nav{gap:10px;font-size:9px}
 <button class="option" onclick="selectOption('size','L')">L</button>
 <button class="option" onclick="selectOption('size','XL')">XL</button>
 </div>
+
 <div class="option-title">SELECT COLOR</div>
 <div class="options" id="colors"></div>
+
 <button class="add-cart" onclick="addSelected()">ADD TO BAG</button>
 </div>
 </div>
@@ -199,8 +659,14 @@ nav{gap:10px;font-size:9px}
 <h2>YOUR BAG</h2>
 <button onclick="closeCart()">×</button>
 </div>
+
 <div id="cart-items"></div>
-<div class="cart-total"><span>SUBTOTAL</span><span id="total">₱0</span></div>
+
+<div class="cart-total">
+<span>SUBTOTAL</span>
+<span id="total">₱0</span>
+</div>
+
 <button class="checkout" onclick="checkout()">PROCEED TO CHECKOUT</button>
 <p style="font-size:10px;color:#777;margin-top:12px">Delivery arrangements will be confirmed with the customer.</p>
 </div>
@@ -209,6 +675,7 @@ nav{gap:10px;font-size:9px}
 <!-- CHECKOUT -->
 <div class="checkout-bg" id="checkout-bg">
 <div class="checkout-box">
+
 <div class="checkout-heading">
 <h2>CHECKOUT.</h2>
 <button onclick="closeCheckout()">×</button>
@@ -218,11 +685,12 @@ nav{gap:10px;font-size:9px}
 <p style="font-size:12px;color:#777;line-height:1.6">Please enter your details carefully so your ENP order can be prepared.</p>
 
 <form id="order-form" onsubmit="placeOrder(event)">
+
 <label class="form-label" for="customer-name">FULL NAME</label>
 <input class="form-control" id="customer-name" required placeholder="Enter your full name">
 
 <label class="form-label" for="customer-phone">PHONE NUMBER</label>
-<input class="form-control" id="customer-phone" type="tel" required placeholder="09XX XXX XXXX" pattern="[0-9+\-\s()]{10,20}">
+<input class="form-control" id="customer-phone" type="tel" required placeholder="09XX XXX XXXX" pattern="[0-9+\\-\\s()]{10,20}">
 
 <label class="form-label" for="customer-address">COMPLETE DELIVERY ADDRESS</label>
 <textarea class="form-control" id="customer-address" required placeholder="House number, street, barangay, city/municipality, province"></textarea>
@@ -233,7 +701,10 @@ nav{gap:10px;font-size:9px}
 <div class="order-preview">
 <h3>YOUR ORDER</h3>
 <div id="checkout-items"></div>
-<div class="preview-line preview-total"><span>SUBTOTAL</span><span id="checkout-total">₱0</span></div>
+<div class="preview-line preview-total">
+<span>SUBTOTAL</span>
+<span id="checkout-total">₱0</span>
+</div>
 <p class="note">Shipping fee is not included yet. Delivery cost will be confirmed separately.</p>
 </div>
 
@@ -241,19 +712,27 @@ nav{gap:10px;font-size:9px}
 
 <label class="payment-option">
 <input type="radio" name="payment" value="GCash (Demo)" required onchange="showPayment()">
-<span><strong>GCash</strong><small>Example payment option — demo details only.</small></span>
+<span>
+<strong>GCash</strong>
+<small>Example payment option — demo details only.</small>
+</span>
 </label>
+
 <div class="payment-info" id="gcash-info">
 <strong>GCash — DEMO ONLY</strong>
 Account Name: ENP DEMO STORE<br>
 Mobile Number: 09XX XXX XXXX
-<div class="warning">SAMPLE DETAILS ONLY. This is not a real GCash account. Do not send money to this demo number. Actual payment details must be provided by the store.</div>
+<div class="warning">SAMPLE DETAILS ONLY. This is not a real GCash account. Do not send money to this demo number.</div>
 </div>
 
 <label class="payment-option">
 <input type="radio" name="payment" value="Bank Transfer" onchange="showPayment()">
-<span><strong>Bank Transfer</strong><small>Bank account details will be provided after order confirmation.</small></span>
+<span>
+<strong>Bank Transfer</strong>
+<small>Bank account details will be provided after order confirmation.</small>
+</span>
 </label>
+
 <div class="payment-info" id="bank-info">
 <strong>BANK TRANSFER</strong>
 Bank details will be provided by ENP after the order has been reviewed. Do not transfer money until you receive verified account details.
@@ -261,14 +740,19 @@ Bank details will be provided by ENP after the order has been reviewed. Do not t
 
 <label class="payment-option">
 <input type="radio" name="payment" value="Cash on Delivery" onchange="showPayment()">
-<span><strong>Cash on Delivery (COD)</strong><small>Pay when your order is delivered, subject to delivery availability.</small></span>
+<span>
+<strong>Cash on Delivery (COD)</strong>
+<small>Pay when your order is delivered, subject to delivery availability.</small>
+</span>
 </label>
+
 <div class="payment-info" id="cod-info">
 <strong>CASH ON DELIVERY</strong>
 Pay the confirmed order amount to the delivery person when your parcel arrives.
 </div>
 
 <button class="submit-order" type="submit">REVIEW AND CONFIRM ORDER ↗</button>
+
 <p class="note">By continuing, you confirm that the customer and delivery information entered above is accurate.</p>
 </form>
 </div>
@@ -277,72 +761,172 @@ Pay the confirmed order amount to the delivery person when your parcel arrives.
 <div class="check">✓</div>
 <h2>ORDER PREVIEW CREATED.</h2>
 <p id="confirmation-details"></p>
-<p class="note">This demo does not transmit orders to ENP or process payments. No real order has been submitted. A store owner must connect an order system before accepting customer orders.</p>
+<p class="note">This demo does not transmit orders to ENP or process payments. No real order has been submitted.</p>
 <button onclick="finishOrder()">CONTINUE SHOPPING</button>
 </div>
+
 </div>
 </div>
 
 <script>
 const products=[
-{id:1,name:"ENP ESSENTIAL TEE",desc:"A versatile everyday essential with a clean silhouette and relaxed streetwear fit.",price:850,color:["White","Black"],image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",label:"NEW ARRIVAL"},
-{id:2,name:"ENP SIGNATURE HOODIE",desc:"A relaxed hoodie designed for everyday comfort and effortless layering.",price:1650,color:["Black","Grey"],image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",label:"BEST SELLER"},
-{id:3,name:"ENP DAILY FORM",desc:"A clean, relaxed streetwear piece made for everyday styling.",price:1050,color:["Cream","Black"],image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800",label:"COLLECTION 01"}
+{
+id:1,
+name:"ENP ESSENTIAL TEE",
+desc:"A versatile everyday essential with a clean silhouette and relaxed streetwear fit.",
+price:850,
+color:["White","Black"],
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",
+label:"NEW ARRIVAL"
+},
+{
+id:2,
+name:"ENP SIGNATURE HOODIE",
+desc:"A relaxed hoodie designed for everyday comfort and effortless layering.",
+price:1650,
+color:["Black","Grey"],
+image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800",
+label:"BEST SELLER"
+},
+{
+id:3,
+name:"ENP DAILY FORM",
+desc:"A clean, relaxed streetwear piece made for everyday styling.",
+price:1050,
+color:["Cream","Black"],
+image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800",
+label:"COLLECTION 01"
+}
 ];
 
-let selected=null,selectedSize="",selectedColor="",cart=[];
+let selected=null;
+let selectedSize="";
+let selectedColor="";
+let cart=[];
 
-function money(n){return "₱"+n.toLocaleString("en-PH")}
+function money(n){
+return "₱"+n.toLocaleString("en-PH");
+}
 
+/* NAVIGATION */
+function toggleMenu(){
+const nav=document.getElementById("main-nav");
+const button=document.getElementById("menu-toggle");
+
+nav.classList.toggle("open");
+
+const isOpen=nav.classList.contains("open");
+button.textContent=isOpen?"×":"☰";
+button.setAttribute("aria-expanded",String(isOpen));
+}
+
+function closeMenu(){
+const nav=document.getElementById("main-nav");
+const button=document.getElementById("menu-toggle");
+
+nav.classList.remove("open");
+button.textContent="☰";
+button.setAttribute("aria-expanded","false");
+}
+
+/* PRODUCTS */
 function renderProducts(){
 document.getElementById("products").innerHTML=products.map(p=>`
 <article class="product" onclick="openProduct(${p.id})">
-<div class="product-image"><img src="${p.image}" alt="${p.name}"><span class="product-label">${p.label}</span></div>
-<h3>${p.name}</h3><p>Streetwear / Collection 01</p><p class="price">${money(p.price)}</p>
+<div class="product-image">
+<img src="${p.image}" alt="${p.name}">
+<span class="product-label">${p.label}</span>
+</div>
+<h3>${p.name}</h3>
+<p>Streetwear / Collection 01</p>
+<p class="price">${money(p.price)}</p>
 <button class="view-btn" type="button">VIEW PRODUCT ↗</button>
-</article>`).join("");
+</article>
+`).join("");
 }
 
 function openProduct(id){
 selected=products.find(p=>p.id===id);
-selectedSize="";selectedColor="";
+selectedSize="";
+selectedColor="";
+
 document.getElementById("modal-img").src=selected.image;
 document.getElementById("modal-name").textContent=selected.name;
 document.getElementById("modal-desc").textContent=selected.desc;
 document.getElementById("modal-price").textContent=money(selected.price);
+
 document.querySelectorAll("#sizes .option").forEach(b=>b.classList.remove("active"));
-document.getElementById("colors").innerHTML=selected.color.map(c=>`<button class="option" onclick="selectOption('color','${c}')">${c}</button>`).join("");
+
+document.getElementById("colors").innerHTML=selected.color.map(c=>`
+<button class="option" onclick="selectOption('color','${c}')">${c}</button>
+`).join("");
+
 document.getElementById("modal").style.display="flex";
 }
-function closeModal(){document.getElementById("modal").style.display="none"}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
 
 function selectOption(type,value){
 if(type==="size")selectedSize=value;
 if(type==="color")selectedColor=value;
+
 const parent=document.getElementById(type==="size"?"sizes":"colors");
-parent.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.textContent===value));
+
+parent.querySelectorAll("button").forEach(b=>{
+b.classList.toggle("active",b.textContent===value);
+});
 }
 
 function addSelected(){
-if(!selectedSize||!selectedColor){alert("Please select a size and color first.");return}
-const existing=cart.find(i=>i.id===selected.id&&i.size===selectedSize&&i.color===selectedColor);
-if(existing)existing.qty++;
-else cart.push({...selected,size:selectedSize,color:selectedColor,qty:1});
-updateCart();closeModal();openCart();
+if(!selectedSize||!selectedColor){
+alert("Please select a size and color first.");
+return;
 }
 
+const existing=cart.find(i=>
+i.id===selected.id&&
+i.size===selectedSize&&
+i.color===selectedColor
+);
+
+if(existing)existing.qty++;
+else cart.push({...selected,size:selectedSize,color:selectedColor,qty:1});
+
+updateCart();
+closeModal();
+openCart();
+}
+
+/* CART */
 function updateCart(){
 document.getElementById("count").textContent=cart.reduce((s,i)=>s+i.qty,0);
+
 const area=document.getElementById("cart-items");
-if(!cart.length){area.innerHTML='<p class="empty">Your bag is currently empty.</p>'}
-else area.innerHTML=cart.map((i,index)=>`
+
+if(!cart.length){
+area.innerHTML='<p class="empty">Your bag is currently empty.</p>';
+}else{
+area.innerHTML=cart.map((i,index)=>`
 <div class="cart-item">
-<div><strong>${i.name}</strong><small>Size: ${i.size} · Color: ${i.color}</small><small>${money(i.price)} each</small>
-<div class="qty"><button onclick="changeQty(${index},-1)">−</button>${i.qty}<button onclick="changeQty(${index},1)">+</button></div>
+<div>
+<strong>${i.name}</strong>
+<small>Size: ${i.size} · Color: ${i.color}</small>
+<small>${money(i.price)} each</small>
+<div class="qty">
+<button onclick="changeQty(${index},-1)">−</button>
+${i.qty}
+<button onclick="changeQty(${index},1)">+</button>
+</div>
 </div>
 <button class="remove" onclick="removeItem(${index})">REMOVE</button>
-</div>`).join("");
-document.getElementById("total").textContent=money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+</div>
+`).join("");
+}
+
+document.getElementById("total").textContent=
+money(cart.reduce((s,i)=>s+i.price*i.qty,0));
 }
 
 function changeQty(index,change){
@@ -350,40 +934,64 @@ cart[index].qty+=change;
 if(cart[index].qty<=0)cart.splice(index,1);
 updateCart();
 }
-function removeItem(index){cart.splice(index,1);updateCart()}
-function openCart(){document.getElementById("cart-panel").style.display="flex"}
-function closeCart(){document.getElementById("cart-panel").style.display="none"}
 
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cart-panel").style.display="flex";
+}
+
+function closeCart(){
+document.getElementById("cart-panel").style.display="none";
+}
+
+/* CHECKOUT */
 function checkout(){
-if(!cart.length){alert("Your bag is empty.");return}
+if(!cart.length){
+alert("Your bag is empty.");
+return;
+}
+
 closeCart();
 renderCheckout();
+
 document.getElementById("checkout-form-area").style.display="block";
 document.getElementById("confirmation").style.display="none";
 document.getElementById("checkout-bg").style.display="block";
 }
 
 function renderCheckout(){
-const items=document.getElementById("checkout-items");
-items.innerHTML=cart.map(i=>`
+document.getElementById("checkout-items").innerHTML=cart.map(i=>`
 <div class="preview-line">
-<span>${i.name}<br><small>${i.size} / ${i.color} / Qty ${i.qty}</small></span>
+<span>
+${i.name}<br>
+<small>${i.size} / ${i.color} / Qty ${i.qty}</small>
+</span>
 <strong>${money(i.price*i.qty)}</strong>
-</div>`).join("");
-document.getElementById("checkout-total").textContent=money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+</div>
+`).join("");
+
+document.getElementById("checkout-total").textContent=
+money(cart.reduce((s,i)=>s+i.price*i.qty,0));
 }
 
 function showPayment(){
 document.getElementById("gcash-info").style.display="none";
 document.getElementById("bank-info").style.display="none";
 document.getElementById("cod-info").style.display="none";
+
 const selectedPayment=document.querySelector('input[name="payment"]:checked');
 if(!selectedPayment)return;
+
 const map={
 "GCash (Demo)":"gcash-info",
 "Bank Transfer":"bank-info",
 "Cash on Delivery":"cod-info"
 };
+
 document.getElementById(map[selectedPayment.value]).style.display="block";
 }
 
@@ -391,16 +999,44 @@ function closeCheckout(){
 document.getElementById("checkout-bg").style.display="none";
 }
 
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
+}
+
 function placeOrder(event){
 event.preventDefault();
-if(!cart.length){alert("Your bag is empty.");return}
+
+if(!cart.length){
+alert("Your bag is empty.");
+return;
+}
+
+const form=document.getElementById("order-form");
+
+if(!form.reportValidity())return;
+
 const name=document.getElementById("customer-name").value.trim();
 const payment=document.querySelector('input[name="payment"]:checked');
-if(!payment){alert("Please select a payment method.");return}
+
+if(!payment){
+alert("Please select a payment method.");
+return;
+}
 
 const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
 const orderNumber="ENP-"+Date.now().toString().slice(-6);
-const itemText=cart.map(i=>`${i.name} (${i.size}, ${i.color}) × ${i.qty}`).join("<br>");
+
+const itemText=cart.map(i=>
+escapeHTML(i.name)+" ("+escapeHTML(i.size)+", "+escapeHTML(i.color)+") × "+i.qty
+).join("<br>");
 
 document.getElementById("confirmation-details").innerHTML=
 "Thank you, "+escapeHTML(name)+".<br><br>"+
@@ -414,12 +1050,6 @@ document.getElementById("checkout-form-area").style.display="none";
 document.getElementById("confirmation").style.display="block";
 }
 
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-});
-}
-
 function finishOrder(){
 cart=[];
 updateCart();
@@ -428,8 +1058,15 @@ showPayment();
 closeCheckout();
 }
 
+/* INITIALIZE */
 renderProducts();
 updateCart();
+
+/* CLOSE MOBILE MENU WHEN RESIZING TO DESKTOP */
+window.addEventListener("resize",()=>{
+if(window.innerWidth>650)closeMenu();
+});
 </script>
+
 </body>
 </html>
